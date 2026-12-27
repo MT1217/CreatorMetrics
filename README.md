@@ -1,29 +1,149 @@
-# Content Creator Analytics Dashboard — Oracle Edition
+# CreatorMetrics
+### Content Creator Analytics & Performance Management System
 
-Oracle SQL and PL/SQL portfolio project for managing multi-platform creator accounts, content performance, audience demographics and creator payouts.
+CreatorMetrics is a database-driven analytics system designed to help content creators monitor their social media performance, understand audience demographics, analyze revenue streams, and track monetization efficiency across multiple digital platforms.
 
-**Target:** Oracle Database 19c or newer | **Client:** SQL Developer or SQLcl | **Language:** Oracle SQL + PL/SQL
+The project provides a centralized database solution for managing creators, platform accounts, content posts, daily performance metrics, audience insights, and financial transactions. It leverages advanced SQL and Oracle PL/SQL capabilities to automate business operations, generate analytical reports, maintain data consistency, and implement database-level auditing.
 
-## Highlights
-- Normalized relational schema with PKs, FKs, unique and check constraints.
-- Daily time-series tracking for account followers and post-level performance.
-- CTEs, `DENSE_RANK`, `LAG`, conditional aggregation and reporting views.
-- Procedures, scalar functions, explicit/parameterized cursors and packages.
-- Compound trigger to refresh follower caches without querying a mutating table.
-- `SYS_REFCURSOR`, payout audit trail, autonomous error logging and transaction tests.
+---
 
-## Repository structure
+## Key Features
+
+- **Creator & Platform Management:** Maintain creator profiles and manage multiple social media accounts across YouTube, Instagram, TikTok, and Twitch.
+- **Content Performance Tracking:** Store and analyze daily views, likes, comments, shares, and follower statistics for individual content posts.
+- **Audience Demographics Analysis:** Analyze audience distribution based on age groups, gender, and geographical location.
+- **Revenue & Payout Management:** Track earnings from advertisements, sponsorships, affiliate marketing, and platform subscriptions.
+- **Advanced Performance Analytics:** Identify top-performing content, calculate engagement rates, and analyze month-over-month growth.
+- **Automated Data Synchronization:** Use database triggers to maintain updated follower counts and creator-level subscriber aggregates.
+- **Audit Logging:** Maintain historical records of financial transactions to support accountability and traceability.
+- **Exception & Error Management:** Implement structured exception handling and application-level error logging.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Oracle Database | Relational database management |
+| Oracle SQL | Data definition, manipulation and analytical queries |
+| PL/SQL | Procedural database programming |
+| PL/SQL Packages | Encapsulation of related business operations |
+| Stored Procedures | Reusable business logic |
+| Stored Functions | Reusable calculations |
+| Cursors | Controlled query-result processing |
+| Database Triggers | Automated database operations |
+| SQL Developer | Database development and execution |
+
+---
+
+## Database Architecture
+
+The database follows a normalized relational design to minimize data redundancy and maintain referential integrity.
+
+### Core Entities
+
+| Entity | Description |
+|---|---|
+| CREATORS | Stores creator profiles and account-level information |
+| PLATFORM_ACCOUNTS | Maintains creators' social media platform accounts |
+| CONTENT_POSTS | Stores published content and associated platform details |
+| DAILY_METRICS | Maintains time-series performance statistics |
+| AUDIENCE_DEMOGRAPHICS | Stores audience distribution and demographic information |
+| SPONSORSHIPS_PAYOUTS | Tracks creator earnings and payment information |
+| PAYOUT_AUDIT_LOG | Maintains historical records of payout changes |
+| APPLICATION_ERROR_LOG | Stores application-level errors and diagnostic information |
+
+### Entity Relationship Diagram
+
+The ER diagram illustrates the relationships between creators, their platform accounts, published content, performance metrics, demographics, and financial records.
+
+![CreatorMetrics ER Diagram](docs/ER_Diagram.png)
+
+---
+
+## Oracle SQL & PL/SQL Implementation
+
+The project demonstrates practical applications of Oracle SQL and PL/SQL through the following modules.
+
+### 1. Anonymous PL/SQL Blocks
+- Execute procedural SQL statements without permanently storing program units.
+- Demonstrate variable declarations, conditional statements, loops, and procedural execution.
+
+### 2. Stored Procedures
+- Calculate post engagement rates using cumulative performance metrics.
+- Generate creator performance reports for a specified date range.
+- Encapsulate reusable business operations.
+
+### 3. Stored Functions
+- Calculate engagement percentages.
+- Perform reusable analytical calculations.
+- Return computed values to SQL statements and other PL/SQL programs.
+
+### 4. Explicit Cursors
+- Process creator performance records row by row.
+- Generate platform-level analytical summaries.
+- Demonstrate cursor declaration, opening, fetching, and closing.
+
+### 5. Database Triggers
+- Automatically synchronize follower counts after metric changes.
+- Maintain creator-level subscriber aggregates.
+- Demonstrate compound trigger implementation and controlled database updates.
+
+### 6. PL/SQL Packages
+- Group related procedures and functions into reusable program units.
+- Encapsulate creator analytics and payout-related operations.
+- Demonstrate package specifications and package bodies.
+
+### 7. Audit Logging
+- Record payout insertions, updates, and deletions.
+- Maintain old and new transaction values.
+- Capture database user and transaction details for traceability.
+
+### 8. Exception Handling
+- Handle predefined and user-defined exceptions.
+- Use `RAISE_APPLICATION_ERROR` for application-specific validation.
+- Capture diagnostic information using `SQLCODE`, `SQLERRM`, and error backtraces.
+- Implement autonomous transaction-based error logging.
+
+---
+
+## Analytical Capabilities
+
+CreatorMetrics supports several business-oriented analytical operations:
+
+| Analysis | Purpose |
+|---|---|
+| Top-Performing Content | Rank posts based on views within each platform |
+| Monthly View Growth | Calculate previous-month views and growth percentages |
+| Audience Concentration | Identify major audience regions for creators |
+| Revenue Retention | Calculate net earnings after platform deductions |
+| Engagement Analysis | Measure audience interaction relative to total views |
+| Monthly Revenue Summary | Analyze creator earnings across different revenue streams |
+
+**SQL concepts demonstrated:**
+- Common Table Expressions (CTEs)
+- Window Functions (`DENSE_RANK`, `LAG`)
+- Aggregate Functions
+- Conditional Aggregation
+- Multi-table Joins
+- Subqueries
+- Views
+- Constraints and Referential Integrity
+
+---
+
+## Project Structure
 
 ```text
-Content-Creator-Analytics/
+CreatorMetrics/
+│
 ├── README.md
+│
 ├── docs/
 │   ├── ER_Diagram.png
-│   ├── ER_Diagram.svg
 │   └── Database_Architecture.md
+│
 ├── plsql/
-│   ├── 00_schema.sql
-│   ├── 00_seed_data.sql
 │   ├── 01_anonymous_blocks.sql
 │   ├── 02_procedures.sql
 │   ├── 03_functions.sql
@@ -31,8 +151,8 @@ Content-Creator-Analytics/
 │   ├── 05_triggers.sql
 │   ├── 06_packages.sql
 │   ├── 07_audit_logging.sql
-│   ├── 08_exception_handling.sql
-│   └── 09_views_and_analytics.sql
+│   └── 08_exception_handling.sql
+│
 └── tests/
     ├── test_procedures.sql
     ├── test_functions.sql
@@ -40,92 +160,105 @@ Content-Creator-Analytics/
     └── test_transactions.sql
 ```
 
-Only Oracle SQL/PLSQL scripts are included; the old MySQL implementation is not retained.
+---
 
-## Setup and execution
-1. Connect to Oracle 19c+ using a dedicated project schema user (not `SYS`/`SYSTEM`).
-2. Open SQL Developer and execute scripts with **Run Script (F5)** so SQL*Plus commands and `/` block terminators are processed.
-3. Run in this order:
+## Getting Started
 
-```text
-plsql/00_schema.sql
-plsql/05_triggers.sql
-plsql/00_seed_data.sql
-plsql/02_procedures.sql
-plsql/03_functions.sql
-plsql/04_cursors.sql
-plsql/06_packages.sql
-plsql/07_audit_logging.sql
-plsql/08_exception_handling.sql
-plsql/09_views_and_analytics.sql
-plsql/01_anonymous_blocks.sql
+### Prerequisites
+
+Before running the project, ensure that you have:
+
+- Oracle Database 19c or later.
+- Oracle SQL Developer.
+- Basic knowledge of SQL and PL/SQL.
+
+### Installation & Execution
+
+**Step 1: Clone the repository**
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
 ```
 
-4. Run tests:
+**Step 2: Open the project**
 
-```text
-tests/test_procedures.sql
-tests/test_functions.sql
-tests/test_triggers.sql
-tests/test_transactions.sql
-```
+Open the cloned project directory and connect to your Oracle Database using SQL Developer.
 
-The schema script is a first-time setup, not a migration/rebuild script. The seed script inserts fixed sample IDs and should be run only once in a fresh schema. For a clean repeatable demo, create a fresh Oracle schema and rerun setup.
+**Step 3: Create the database schema**
 
-## Core tables
-| Table | Purpose |
-|---|---|
-| `CREATORS` | Creator profiles and cached combined follower count |
-| `PLATFORM_ACCOUNTS` | Creator's accounts on YouTube, TikTok, Twitch and Instagram |
-| `CONTENT_POSTS` | Published videos, shorts, streams and posts |
-| `DAILY_METRICS` | Account follower snapshots and post-level daily metrics |
-| `AUDIENCE_DEMOGRAPHICS` | Audience age, country and gender distribution |
-| `SPONSORSHIPS_PAYOUTS` | Revenue source, amount, platform cut and payment status |
-| `PAYOUT_AUDIT_LOG` | Before/after changes to payout rows |
-| `APPLICATION_ERROR_LOG` | Persisted PL/SQL error diagnostics |
+Execute the schema creation script to create the required tables, constraints, and relationships.
 
-## ER diagram notation
-The updated ER diagram is generated from the Oracle schema. Underlined attributes are primary keys (`[PK]`); `[FK]` marks foreign keys and `[UQ]` marks unique constraints. It includes the six core business tables and the two Oracle support tables for payout auditing and application error logging. The SVG version is provided for zooming and editing.
+**Step 4: Insert sample data**
 
-## Important design decisions
+Execute the seed data script to populate the database with sample creators, platform accounts, content posts, metrics, demographics, and payouts.
 
-### Daily metrics
-`POST_ID IS NULL` identifies an account-level follower snapshot; `FOLLOWERS` is required for that row. A post-level row has a non-null `POST_ID` and a null `FOLLOWERS` value. A check constraint enforces this distinction. Post metrics are daily increments, so lifetime post totals are calculated by summing daily rows. Follower counts are point-in-time snapshots.
+**Step 5: Compile PL/SQL modules**
 
-### Compound trigger
-A row trigger that queries `DAILY_METRICS` while that table is being modified can raise Oracle's mutating-table error `ORA-04091`. The compound trigger collects affected account IDs in `AFTER EACH ROW`, then recalculates caches in `AFTER STATEMENT`, when querying the table is safe.
+Execute the PL/SQL scripts in their appropriate dependency order:
 
-### Transaction ownership
-Business procedures deliberately do not call `COMMIT` or `ROLLBACK`; the caller owns transaction boundaries. The error logger is autonomous so diagnostics can persist if the business transaction is rolled back.
+1. Anonymous Blocks
+2. Procedures
+3. Functions
+4. Cursors
+5. Triggers
+6. Packages
+7. Audit Logging
+8. Exception Handling
 
-## Demo commands
+Execute any additional schema, seed, view, or supporting scripts provided in the project before running dependent modules.
 
-```sql
-SELECT get_creator_net_revenue(1) AS net_revenue FROM dual;
-SELECT get_latest_follower_count(1) AS followers FROM dual;
-SELECT * FROM monthly_revenue_summary ORDER BY payout_year,payout_month,creator_id;
-SELECT * FROM payout_audit_log ORDER BY changed_at DESC;
+**Step 6: Execute test scripts**
 
-SET SERVEROUTPUT ON;
-BEGIN
-  generate_creator_performance_audit(1,DATE '2026-06-01',DATE '2026-06-30');
-END;
-/
-```
+Run the SQL test files to validate procedures, functions, triggers, and transaction-related operations.
 
-## Interview talking points
-1. Why separate creator profiles from platform accounts?
-2. Why store daily metrics as time-series rows rather than overwriting totals?
-3. How does a compound trigger avoid `ORA-04091`?
-4. When should logic be implemented as a procedure versus a function?
-5. Why expose a `SYS_REFCURSOR` from a package?
-6. Why should a procedure generally leave commit/rollback decisions to its caller?
-7. What is an autonomous transaction and why is it useful for error logging?
-8. How do analytic functions differ from `GROUP BY` aggregation?
+---
 
-## Production considerations
-This is an interview/portfolio database, not a production financial ledger. A production implementation should add role-based access control, currency codes, payout idempotency keys, immutable financial transactions, reconciliation, retention policies and workload-specific indexing. Audience percentage totals also need a clearly defined grouping rule before enforcing a 100% aggregate constraint.
+## Testing
 
+The project includes dedicated SQL test scripts to validate the major database components.
 
-## ER diagram notation
-The updated `docs/ER_Diagram.png` is based on the original six-entity model and matches the Oracle schema. Primary keys are underlined and marked `[PK]`, foreign keys are marked `[FK]`, and relationship cardinalities are shown as `1:M`. The nullable `DAILY_METRICS.POST_ID` supports account-level follower snapshots; post-level metrics are constrained to the same account through a composite foreign key.
+- **Procedure Tests:** Validate business logic and performance calculations.
+- **Function Tests:** Verify calculated values and return results.
+- **Trigger Tests:** Verify automatic updates and auditing behavior.
+- **Transaction Tests:** Validate commit, rollback, and transaction consistency.
+
+---
+
+## Learning Outcomes
+
+Through this project, the following database concepts are demonstrated:
+
+- Relational database design and normalization.
+- Primary keys, foreign keys, unique constraints, and referential integrity.
+- Advanced SQL queries and analytical functions.
+- Procedural database programming using PL/SQL.
+- Stored procedures, functions, cursors, and packages.
+- Row-level and compound triggers.
+- Exception handling and error logging.
+- Database auditing and transaction management.
+- Modular and reusable database architecture.
+
+---
+
+## Future Enhancements
+
+- Integration with social media APIs for real-time performance data.
+- Automated scheduled reports using Oracle DBMS_SCHEDULER.
+- Advanced revenue forecasting and trend analysis.
+- Role-based access control for creators and administrators.
+- Materialized views for improving analytical query performance.
+- Integration with a web-based analytics dashboard.
+
+---
+
+## Author
+
+**Tapan**
+
+Computer Science & Engineering
+
+---
+
+## License
+
+This project is intended for educational and portfolio purposes. You are welcome to explore the implementation and use it as a reference for learning SQL, Oracle PL/SQL, and relational database design.
